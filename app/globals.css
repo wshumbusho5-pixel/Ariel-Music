@@ -49,28 +49,29 @@
 :root {
   --radius: 0.625rem;
 
-  /* Espresso & Wood Theme */
-  --espresso-bg: #2d2520;
-  --espresso-lighter: #3a3330;
-  --espresso-card: #4a4340;
+  /* ChatGPT-inspired Pale Theme with Wood Accents */
+  --pale-bg: #f7f7f8;
+  --pale-lighter: #ffffff;
+  --pale-darker: #ececed;
   --wood-shaving: #8b7355;
-  --cream: #f5f1ed;
+  --text-primary: #2d2520;
+  --text-secondary: #5d4a3a;
   --warm-white: #faf8f5;
   --wood-dark: #5d4a3a;
   --wood-light: #a88968;
 
-  --background: var(--espresso-bg);
-  --foreground: var(--cream);
+  --background: var(--pale-bg);
+  --foreground: var(--text-primary);
   --card: var(--wood-shaving);
   --card-foreground: var(--warm-white);
-  --popover: var(--espresso-card);
-  --popover-foreground: var(--cream);
+  --popover: var(--pale-lighter);
+  --popover-foreground: var(--text-primary);
   --primary: var(--wood-shaving);
   --primary-foreground: var(--warm-white);
-  --secondary: var(--espresso-lighter);
-  --secondary-foreground: var(--cream);
-  --muted: var(--espresso-lighter);
-  --muted-foreground: #a89584;
+  --secondary: var(--pale-darker);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--pale-darker);
+  --muted-foreground: #6b6b6b;
   --accent: var(--wood-light);
   --accent-foreground: var(--warm-white);
   --destructive: #c45a4e;

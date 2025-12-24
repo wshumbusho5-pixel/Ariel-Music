@@ -26,22 +26,22 @@ export default function MusicMentor() {
   // Library View - organized like Apple Books
   if (view === 'library') {
     return (
-      <div className="min-h-screen smooth-scroll" style={{ background: 'var(--espresso-bg)' }}>
+      <div className="min-h-screen smooth-scroll" style={{ background: 'var(--pale-bg)' }}>
         {/* Header */}
         <div className="sticky top-0 z-10 backdrop-blur-xl" style={{
-          background: 'rgba(45, 37, 32, 0.8)',
-          borderBottom: '1px solid rgba(139, 115, 85, 0.2)'
+          background: 'rgba(255, 255, 255, 0.85)',
+          borderBottom: '1px solid rgba(0, 0, 0, 0.08)'
         }}>
           <div className="max-w-7xl mx-auto px-6 py-5">
             <div className="flex items-center gap-3">
               <div className="h-11 w-11 rounded-xl flex items-center justify-center relative overflow-hidden" style={{
                 background: 'linear-gradient(135deg, #8b7355 0%, #6d5a45 100%)',
-                boxShadow: '0 4px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1)'
+                boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.2)'
               }}>
                 <Music className="h-6 w-6" style={{ color: 'var(--warm-white)' }} />
               </div>
               <div>
-                <h1 className="text-2xl font-bold tracking-tight" style={{ color: 'var(--warm-white)' }}>Ariel Music</h1>
+                <h1 className="text-2xl font-bold tracking-tight" style={{ color: 'var(--text-primary)' }}>Ariel Music</h1>
                 <p className="text-xs" style={{ color: 'var(--muted-foreground)' }}>Your Personal Music Learning Studio</p>
               </div>
             </div>
@@ -52,7 +52,7 @@ export default function MusicMentor() {
         <div className="max-w-7xl mx-auto px-6 py-10">
           {/* Guitar Lessons Section */}
           <section className="mb-14">
-            <h2 className="text-2xl font-bold mb-6" style={{ color: 'var(--warm-white)' }}>Guitar Lessons</h2>
+            <h2 className="text-2xl font-bold mb-6" style={{ color: 'var(--text-primary)' }}>Guitar Lessons</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {[...ACOUSTIC_GUITAR_LESSONS, ...ELECTRIC_GUITAR_LESSONS].map(lesson => (
                 <div
@@ -105,7 +105,7 @@ export default function MusicMentor() {
 
           {/* Piano Lessons Section */}
           <section className="mb-14">
-            <h2 className="text-2xl font-bold mb-6" style={{ color: 'var(--warm-white)' }}>Piano Lessons</h2>
+            <h2 className="text-2xl font-bold mb-6" style={{ color: 'var(--text-primary)' }}>Piano Lessons</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {PIANO_LESSONS.map(lesson => (
                 <div
@@ -154,7 +154,7 @@ export default function MusicMentor() {
 
           {/* Popular Songs Section */}
           <section>
-            <h2 className="text-2xl font-bold mb-6" style={{ color: 'var(--warm-white)' }}>Popular Songs</h2>
+            <h2 className="text-2xl font-bold mb-6" style={{ color: 'var(--text-primary)' }}>Popular Songs</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {ALL_SONGS.slice(0, 8).map(song => (
                 <div
@@ -200,26 +200,26 @@ export default function MusicMentor() {
   // Lesson Reader View - like reading a book
   if (view === 'lesson' && selectedLesson) {
     return (
-      <div className="min-h-screen smooth-scroll" style={{ background: 'var(--espresso-bg)' }}>
+      <div className="min-h-screen smooth-scroll" style={{ background: 'var(--pale-bg)' }}>
         {/* Header */}
         <div className="sticky top-0 z-10 backdrop-blur-xl" style={{
-          background: 'rgba(45, 37, 32, 0.95)',
-          borderBottom: '1px solid rgba(139, 115, 85, 0.2)'
+          background: 'rgba(255, 255, 255, 0.85)',
+          borderBottom: '1px solid rgba(0, 0, 0, 0.08)'
         }}>
           <div className="max-w-4xl mx-auto px-6 py-4">
             <Button
               variant="ghost"
               onClick={() => setView('library')}
-              className="mb-3 hover:bg-white/10"
-              style={{ color: 'var(--cream)' }}
+              className="mb-3 hover:bg-black/5"
+              style={{ color: 'var(--text-primary)' }}
             >
               ← Library
             </Button>
             <div className="flex items-center gap-3 mb-4">
               <Badge className="bg-wood-shaving border-0 text-white">{selectedLesson.difficulty}</Badge>
-              <Badge className="bg-white/10 border-white/20 text-cream">{selectedLesson.instrumentType.replace('_', ' ')}</Badge>
+              <Badge className="bg-black/5 border-black/10 text-text-primary">{selectedLesson.instrumentType.replace('_', ' ')}</Badge>
             </div>
-            <h1 className="text-3xl font-bold mb-2" style={{ color: 'var(--warm-white)' }}>
+            <h1 className="text-3xl font-bold mb-2" style={{ color: 'var(--text-primary)' }}>
               {selectedLesson.title}
             </h1>
             <p style={{ color: 'var(--muted-foreground)' }}>{selectedLesson.description}</p>
@@ -227,7 +227,7 @@ export default function MusicMentor() {
 
           {/* Tabs */}
           <div className="max-w-4xl mx-auto px-6">
-            <div className="flex gap-8" style={{ borderBottom: '1px solid rgba(139, 115, 85, 0.2)' }}>
+            <div className="flex gap-8" style={{ borderBottom: '1px solid rgba(0, 0, 0, 0.08)' }}>
               {['overview', 'theory', 'practice', 'visual'].map(tab => (
                 <button
                   key={tab}
@@ -239,7 +239,7 @@ export default function MusicMentor() {
                   }`}
                   style={{
                     borderColor: selectedTab === tab ? 'var(--wood-shaving)' : 'transparent',
-                    color: selectedTab === tab ? 'var(--wood-light)' : 'var(--muted-foreground)'
+                    color: selectedTab === tab ? 'var(--wood-dark)' : 'var(--muted-foreground)'
                   }}
                 >
                   {tab}
@@ -254,7 +254,7 @@ export default function MusicMentor() {
           {selectedTab === 'overview' && (
             <div className="space-y-8">
               <div>
-                <h2 className="text-xl font-bold mb-4" style={{ color: 'var(--warm-white)' }}>What You'll Learn</h2>
+                <h2 className="text-xl font-bold mb-4" style={{ color: 'var(--text-primary)' }}>What You'll Learn</h2>
                 <ul className="space-y-3">
                   {selectedLesson.objectives.map((obj: string, i: number) => (
                     <li key={i} className="flex gap-3">
@@ -264,17 +264,17 @@ export default function MusicMentor() {
                       }}>
                         {i + 1}
                       </span>
-                      <span style={{ color: 'var(--cream)' }}>{obj}</span>
+                      <span style={{ color: 'var(--text-primary)' }}>{obj}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
               <div>
-                <h2 className="text-xl font-bold mb-4" style={{ color: 'var(--warm-white)' }}>Techniques Covered</h2>
+                <h2 className="text-xl font-bold mb-4" style={{ color: 'var(--text-primary)' }}>Techniques Covered</h2>
                 <div className="flex flex-wrap gap-2">
                   {selectedLesson.techniques.map((tech: string, i: number) => (
-                    <Badge key={i} className="bg-white/10 border-white/20 text-cream">{tech}</Badge>
+                    <Badge key={i} className="bg-black/5 border-black/10 text-text-primary">{tech}</Badge>
                   ))}
                 </div>
               </div>
@@ -282,8 +282,8 @@ export default function MusicMentor() {
           )}
 
           {selectedTab === 'theory' && (
-            <div className="prose-invert max-w-none">
-              <div className="whitespace-pre-line leading-relaxed text-lg" style={{ color: 'var(--cream)' }}>
+            <div className="prose max-w-none">
+              <div className="whitespace-pre-line leading-relaxed text-lg" style={{ color: 'var(--text-primary)' }}>
                 {selectedLesson.theory}
               </div>
             </div>
@@ -295,7 +295,7 @@ export default function MusicMentor() {
                 <div key={i} className="pl-6 py-3" style={{ borderLeft: '4px solid var(--wood-shaving)' }}>
                   <div className="flex items-center gap-3 mb-4">
                     <Badge className="bg-wood-shaving border-0 text-white text-base px-3 py-1">Exercise {i + 1}</Badge>
-                    <h3 className="font-bold text-xl" style={{ color: 'var(--warm-white)' }}>{ex.title}</h3>
+                    <h3 className="font-bold text-xl" style={{ color: 'var(--text-primary)' }}>{ex.title}</h3>
                   </div>
                   <p className="text-lg mb-5" style={{ color: 'var(--muted-foreground)' }}>{ex.description}</p>
                   <ol className="space-y-3">
@@ -307,7 +307,7 @@ export default function MusicMentor() {
                         }}>
                           {j + 1}
                         </span>
-                        <span className="text-base leading-relaxed" style={{ color: 'var(--cream)', paddingTop: '2px' }}>{step}</span>
+                        <span className="text-base leading-relaxed" style={{ color: 'var(--text-primary)', paddingTop: '2px' }}>{step}</span>
                       </li>
                     ))}
                   </ol>
@@ -315,30 +315,30 @@ export default function MusicMentor() {
               ))}
 
               <div className="rounded-xl p-7" style={{
-                background: 'rgba(139, 115, 85, 0.15)',
-                border: '1px solid rgba(139, 115, 85, 0.3)'
+                background: 'rgba(139, 115, 85, 0.08)',
+                border: '1px solid rgba(139, 115, 85, 0.2)'
               }}>
-                <h3 className="font-bold text-xl mb-5" style={{ color: 'var(--wood-light)' }}>💡 Pro Tips</h3>
+                <h3 className="font-bold text-xl mb-5" style={{ color: 'var(--wood-dark)' }}>💡 Pro Tips</h3>
                 <ul className="space-y-4">
                   {selectedLesson.tips.map((tip: string, i: number) => (
                     <li key={i} className="flex gap-3 items-start">
-                      <span className="text-xl" style={{ color: 'var(--wood-light)' }}>•</span>
-                      <span className="text-base leading-relaxed" style={{ color: 'var(--cream)' }}>{tip}</span>
+                      <span className="text-xl" style={{ color: 'var(--wood-shaving)' }}>•</span>
+                      <span className="text-base leading-relaxed" style={{ color: 'var(--text-primary)' }}>{tip}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
               <div className="rounded-xl p-7" style={{
-                background: 'rgba(196, 90, 78, 0.12)',
-                border: '1px solid rgba(196, 90, 78, 0.3)'
+                background: 'rgba(239, 68, 68, 0.08)',
+                border: '1px solid rgba(239, 68, 68, 0.2)'
               }}>
-                <h3 className="font-bold text-xl mb-5" style={{ color: '#f87171' }}>⚠️ Common Mistakes to Avoid</h3>
+                <h3 className="font-bold text-xl mb-5" style={{ color: '#dc2626' }}>⚠️ Common Mistakes to Avoid</h3>
                 <ul className="space-y-4">
                   {selectedLesson.commonMistakes.map((mistake: string, i: number) => (
                     <li key={i} className="flex gap-3 items-start">
-                      <span className="text-xl font-bold" style={{ color: '#f87171' }}>✗</span>
-                      <span className="text-base leading-relaxed" style={{ color: 'var(--cream)' }}>{mistake}</span>
+                      <span className="text-xl font-bold" style={{ color: '#dc2626' }}>✗</span>
+                      <span className="text-base leading-relaxed" style={{ color: 'var(--text-primary)' }}>{mistake}</span>
                     </li>
                   ))}
                 </ul>
@@ -508,16 +508,16 @@ export default function MusicMentor() {
   // Song View
   if (view === 'song' && selectedSong) {
     return (
-      <div className="min-h-screen smooth-scroll" style={{ background: 'var(--espresso-bg)' }}>
+      <div className="min-h-screen smooth-scroll" style={{ background: 'var(--pale-bg)' }}>
         <div className="sticky top-0 z-10 backdrop-blur-xl" style={{
-          background: 'rgba(45, 37, 32, 0.95)',
-          borderBottom: '1px solid rgba(139, 115, 85, 0.2)'
+          background: 'rgba(255, 255, 255, 0.85)',
+          borderBottom: '1px solid rgba(0, 0, 0, 0.08)'
         }}>
           <div className="max-w-4xl mx-auto px-6 py-4">
-            <Button variant="ghost" onClick={() => setView('library')} className="mb-3 hover:bg-white/10" style={{ color: 'var(--cream)' }}>
+            <Button variant="ghost" onClick={() => setView('library')} className="mb-3 hover:bg-black/5" style={{ color: 'var(--text-primary)' }}>
               ← Library
             </Button>
-            <h1 className="text-3xl font-bold mb-1" style={{ color: 'var(--warm-white)' }}>{selectedSong.title}</h1>
+            <h1 className="text-3xl font-bold mb-1" style={{ color: 'var(--text-primary)' }}>{selectedSong.title}</h1>
             <p className="text-xl mb-3" style={{ color: 'var(--muted-foreground)' }}>{selectedSong.artist}</p>
             <div className="flex items-center gap-4 text-sm" style={{ color: 'var(--muted-foreground)' }}>
               <span>{selectedSong.genre}</span>
