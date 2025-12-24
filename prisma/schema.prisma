@@ -1,0 +1,305 @@
+// Prisma schema for Music Mentor app
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// User model
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String?
+  passwordHash  String
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Gamification
+  xp            Int       @default(0)
+  level         Int       @default(1)
+  streak        Int       @default(0)
+  lastPractice  DateTime?
+
+  // Relations
+  progress      Progress[]
+  achievements  UserAchievement[]
+  sessions      PracticeSession[]
+
+  @@index([email])
+}
+
+// Instrument categories
+enum InstrumentCategory {
+  GUITAR
+  PIANO
+  DRUMS
+  VOCAL
+  STRINGS
+  WIND
+  OTHER
+}
+
+// Specific instrument types
+enum InstrumentType {
+  // Guitar family
+  ACOUSTIC_GUITAR
+  ELECTRIC_GUITAR
+  CLASSICAL_GUITAR
+  BASS_GUITAR
+  UKULELE
+
+  // Piano family
+  PIANO
+  KEYBOARD
+  SYNTHESIZER
+
+  // Drums/Percussion
+  DRUMS
+  CAJÓN
+  BONGOS
+
+  // Strings
+  VIOLIN
+  CELLO
+  VIOLA
+
+  // Wind
+  FLUTE
+  SAXOPHONE
+  TRUMPET
+
+  // Vocal
+  VOCALS
+
+  // Other
+  OTHER
+}
+
+// Lesson difficulty
+enum Difficulty {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+// Learning Path (Course structure)
+model LearningPath {
+  id          String         @id @default(cuid())
+  title       String
+  description String
+  category    InstrumentCategory
+  instrumentType InstrumentType
+  difficulty  Difficulty
+
+  imageUrl    String?
+  estimatedHours Int        @default(10)
+
+  lessons     Lesson[]
+
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@index([category, instrumentType])
+}
+
+// Lesson model
+model Lesson {
+  id          String     @id @default(cuid())
+  title       String
+  description String     @db.Text
+
+  // Instrument info
+  category    InstrumentCategory
+  instrumentType InstrumentType
+  difficulty  Difficulty
+
+  // Learning path
+  pathId      String?
+  path        LearningPath? @relation(fields: [pathId], references: [id])
+  order       Int
+
+  // Rich content
+  videoUrl    String?
+  thumbnailUrl String?
+  audioUrl    String?    // Demo or backing track
+  imageUrls   Json?      // Array of instruction images
+
+  // Theory & tips
+  theory      String?    @db.Text  // Music theory explanation
+  tips        Json?      // Array of practice tips
+  commonMistakes Json?   // Common mistakes to avoid
+
+  // Technical content
+  tabs        String?    @db.Text  // Guitar tabs
+  chordIds    String[]   // References to Chord model
+  notes       Json?      // Notes/scales to practice
+  techniques  Json?      // Techniques covered
+
+  // Gamification
+  xpReward    Int        @default(10)
+  requiredLevel Int      @default(1)
+
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  // Relations
+  progress    Progress[]
+  exercises   Exercise[]
+
+  @@index([category, instrumentType, difficulty])
+  @@index([pathId])
+}
+
+// Exercise within a lesson
+model Exercise {
+  id          String   @id @default(cuid())
+  lessonId    String
+  lesson      Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  title       String
+  description String
+  order       Int
+  targetNotes Json     // Notes or chords to play
+  tempo       Int      @default(60) // BPM
+  duration    Int      @default(30) // seconds
+
+  createdAt   DateTime @default(now())
+
+  @@index([lessonId])
+}
+
+// User progress on lessons
+model Progress {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lessonId    String
+  lesson      Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  completed   Boolean  @default(false)
+  accuracy    Float    @default(0) // 0-100
+  attempts    Int      @default(0)
+  bestScore   Float    @default(0)
+
+  completedAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([userId, lessonId])
+  @@index([userId])
+}
+
+// Practice session tracking
+model PracticeSession {
+  id          String     @id @default(cuid())
+  userId      String
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  category    InstrumentCategory
+  instrumentType InstrumentType
+  duration    Int        // seconds
+  accuracy    Float      // 0-100
+  notesPlayed Int        @default(0)
+  xpEarned    Int        @default(0)
+
+  createdAt   DateTime   @default(now())
+
+  @@index([userId, createdAt])
+}
+
+// Achievement definitions
+model Achievement {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  icon        String   // Icon name or emoji
+  xpReward    Int      @default(50)
+
+  // Unlock criteria (stored as JSON)
+  criteria    Json     // e.g., { "type": "streak", "value": 7 }
+
+  createdAt   DateTime @default(now())
+
+  // Relations
+  users       UserAchievement[]
+}
+
+// User achievements (many-to-many)
+model UserAchievement {
+  id            String      @id @default(cuid())
+  userId        String
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  achievementId String
+  achievement   Achievement @relation(fields: [achievementId], references: [id], onDelete: Cascade)
+
+  unlockedAt    DateTime    @default(now())
+
+  @@unique([userId, achievementId])
+  @@index([userId])
+}
+
+// Chord definitions with fingering diagrams
+model Chord {
+  id          String     @id @default(cuid())
+  name        String     // e.g., "C Major", "Am7"
+  symbol      String     // e.g., "C", "Am7"
+  category    InstrumentCategory
+  instrumentType InstrumentType
+
+  // Fingering data (JSON structure depends on instrument)
+  // For guitar: { frets: [0, 3, 2, 0, 1, 0], fingers: [0, 3, 2, 0, 1, 0], barres: [] }
+  // For piano: { keys: [60, 64, 67], fingers: [1, 3, 5] }
+  fingering   Json
+
+  // Visual assets
+  diagramUrl  String?    // Pre-rendered diagram image
+  audioUrl    String?    // How it should sound
+
+  // Music theory
+  notes       Json       // Notes in the chord
+  intervals   Json?      // Intervals from root
+  difficulty  Difficulty @default(BEGINNER)
+
+  createdAt   DateTime   @default(now())
+
+  @@unique([symbol, instrumentType])
+  @@index([category, instrumentType])
+}
+
+// Song library
+model Song {
+  id          String     @id @default(cuid())
+  title       String
+  artist      String
+  category    InstrumentCategory
+  instrumentType InstrumentType
+  difficulty  Difficulty
+
+  // Song data
+  thumbnailUrl String?
+  audioUrl    String?    // Backing track
+  tabs        String?    @db.Text
+  chords      Json?      // Chord progression with timing
+
+  // Metadata
+  genre       String?
+  bpm         Int?
+  key         String?    // e.g., "C Major"
+  duration    Int?       // seconds
+
+  // Unlock requirements
+  requiredLevel Int      @default(1)
+  requiredXp    Int      @default(0)
+
+  popularity  Int        @default(0)
+  isFeatured  Boolean    @default(false)
+
+  createdAt   DateTime   @default(now())
+
+  @@index([category, instrumentType, difficulty])
+  @@index([popularity, isFeatured])
+}
