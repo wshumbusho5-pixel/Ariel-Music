@@ -74,28 +74,28 @@ export default function MusicMentor() {
                     <div className="flex items-start justify-between mb-3">
                       <Badge
                         variant="outline"
-                        className="border-white/20 text-white bg-black/20"
+                        className="border-white/20 text-white bg-black/20 text-sm font-semibold"
                       >
                         {lesson.difficulty}
                       </Badge>
                       <Badge
-                        className="text-xs bg-white/15 text-white border-0"
+                        className="text-sm bg-white/15 text-white border-0 font-medium"
                       >
                         {lesson.instrumentType.replace('_', ' ')}
                       </Badge>
                     </div>
-                    <h3 className="font-bold text-lg mb-2 line-clamp-2" style={{ color: 'var(--warm-white)' }}>
+                    <h3 className="font-bold text-xl mb-3 line-clamp-2" style={{ color: 'var(--warm-white)', lineHeight: '1.4' }}>
                       {lesson.title}
                     </h3>
-                    <p className="text-sm mb-4 line-clamp-2" style={{ color: 'rgba(250, 248, 245, 0.8)' }}>
+                    <p className="text-base mb-4 line-clamp-2 leading-relaxed" style={{ color: 'rgba(250, 248, 245, 0.85)' }}>
                       {lesson.description}
                     </p>
-                    <div className="flex items-center justify-between text-sm" style={{ color: 'rgba(250, 248, 245, 0.7)' }}>
-                      <div className="flex items-center gap-1">
-                        <Clock className="h-4 w-4" />
-                        <span>{lesson.estimatedTime} min</span>
+                    <div className="flex items-center justify-between text-base" style={{ color: 'rgba(250, 248, 245, 0.75)' }}>
+                      <div className="flex items-center gap-2">
+                        <Clock className="h-5 w-5" />
+                        <span className="font-medium">{lesson.estimatedTime} min</span>
                       </div>
-                      <ChevronRight className="h-4 w-4" />
+                      <ChevronRight className="h-5 w-5" />
                     </div>
                   </div>
                 </div>
@@ -127,24 +127,24 @@ export default function MusicMentor() {
                     <div className="flex items-start justify-between mb-3">
                       <Badge
                         variant="outline"
-                        className="border-white/20 text-white bg-black/20"
+                        className="border-white/20 text-white bg-black/20 text-sm font-semibold"
                       >
                         {lesson.difficulty}
                       </Badge>
-                      <Badge className="text-xs bg-white/15 text-white border-0">PIANO</Badge>
+                      <Badge className="text-sm bg-white/15 text-white border-0 font-medium">PIANO</Badge>
                     </div>
-                    <h3 className="font-bold text-lg mb-2 line-clamp-2" style={{ color: 'var(--warm-white)' }}>
+                    <h3 className="font-bold text-xl mb-3 line-clamp-2" style={{ color: 'var(--warm-white)', lineHeight: '1.4' }}>
                       {lesson.title}
                     </h3>
-                    <p className="text-sm mb-4 line-clamp-2" style={{ color: 'rgba(250, 248, 245, 0.8)' }}>
+                    <p className="text-base mb-4 line-clamp-2 leading-relaxed" style={{ color: 'rgba(250, 248, 245, 0.85)' }}>
                       {lesson.description}
                     </p>
-                    <div className="flex items-center justify-between text-sm" style={{ color: 'rgba(250, 248, 245, 0.7)' }}>
-                      <div className="flex items-center gap-1">
-                        <Clock className="h-4 w-4" />
-                        <span>{lesson.estimatedTime} min</span>
+                    <div className="flex items-center justify-between text-base" style={{ color: 'rgba(250, 248, 245, 0.75)' }}>
+                      <div className="flex items-center gap-2">
+                        <Clock className="h-5 w-5" />
+                        <span className="font-medium">{lesson.estimatedTime} min</span>
                       </div>
-                      <ChevronRight className="h-4 w-4" />
+                      <ChevronRight className="h-5 w-5" />
                     </div>
                   </div>
                 </div>
@@ -172,19 +172,19 @@ export default function MusicMentor() {
                 >
                   <div className="book-spine"></div>
                   <div className="relative z-10">
-                    <div className="flex items-center gap-1 mb-3">
-                      <Star className="h-4 w-4 fill-yellow-300 text-yellow-300" />
-                      <span className="text-xs font-bold" style={{ color: 'var(--warm-white)' }}>
+                    <div className="flex items-center gap-2 mb-3">
+                      <Star className="h-5 w-5 fill-yellow-300 text-yellow-300" />
+                      <span className="text-base font-bold" style={{ color: 'var(--warm-white)' }}>
                         {song.popularity.toFixed(1)}
                       </span>
                     </div>
-                    <h3 className="font-bold mb-1 line-clamp-1" style={{ color: 'var(--warm-white)' }}>
+                    <h3 className="font-bold text-lg mb-2 line-clamp-1" style={{ color: 'var(--warm-white)', lineHeight: '1.4' }}>
                       {song.title}
                     </h3>
-                    <p className="text-sm mb-3" style={{ color: 'rgba(250, 248, 245, 0.7)' }}>
+                    <p className="text-base mb-3" style={{ color: 'rgba(250, 248, 245, 0.75)' }}>
                       {song.artist}
                     </p>
-                    <Badge className="text-xs bg-white/15 text-white border-0">
+                    <Badge className="text-sm bg-white/15 text-white border-0 font-medium">
                       {song.genre}
                     </Badge>
                   </div>
@@ -290,46 +290,55 @@ export default function MusicMentor() {
           )}
 
           {selectedTab === 'practice' && (
-            <div className="space-y-8">
+            <div className="space-y-10">
               {selectedLesson.exercises.map((ex: any, i: number) => (
-                <div key={i} className="border-l-4 border-blue-500 pl-6 py-2">
-                  <div className="flex items-center gap-3 mb-3">
-                    <Badge>Exercise {i + 1}</Badge>
-                    <h3 className="font-bold text-lg">{ex.title}</h3>
+                <div key={i} className="pl-6 py-3" style={{ borderLeft: '4px solid var(--wood-shaving)' }}>
+                  <div className="flex items-center gap-3 mb-4">
+                    <Badge className="bg-wood-shaving border-0 text-white text-base px-3 py-1">Exercise {i + 1}</Badge>
+                    <h3 className="font-bold text-xl" style={{ color: 'var(--warm-white)' }}>{ex.title}</h3>
                   </div>
-                  <p className="text-gray-600 mb-4">{ex.description}</p>
-                  <ol className="space-y-2">
+                  <p className="text-lg mb-5" style={{ color: 'var(--muted-foreground)' }}>{ex.description}</p>
+                  <ol className="space-y-3">
                     {ex.steps.map((step: string, j: number) => (
-                      <li key={j} className="flex gap-3">
-                        <span className="flex-shrink-0 w-6 h-6 bg-gray-100 rounded-full flex items-center justify-center text-sm">
+                      <li key={j} className="flex gap-4 items-start">
+                        <span className="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-base font-semibold" style={{
+                          background: 'var(--wood-shaving)',
+                          color: 'var(--warm-white)'
+                        }}>
                           {j + 1}
                         </span>
-                        <span>{step}</span>
+                        <span className="text-base leading-relaxed" style={{ color: 'var(--cream)', paddingTop: '2px' }}>{step}</span>
                       </li>
                     ))}
                   </ol>
                 </div>
               ))}
 
-              <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
-                <h3 className="font-bold text-lg mb-4">Pro Tips</h3>
-                <ul className="space-y-3">
+              <div className="rounded-xl p-7" style={{
+                background: 'rgba(139, 115, 85, 0.15)',
+                border: '1px solid rgba(139, 115, 85, 0.3)'
+              }}>
+                <h3 className="font-bold text-xl mb-5" style={{ color: 'var(--wood-light)' }}>💡 Pro Tips</h3>
+                <ul className="space-y-4">
                   {selectedLesson.tips.map((tip: string, i: number) => (
-                    <li key={i} className="flex gap-2">
-                      <span className="text-blue-600">•</span>
-                      <span>{tip}</span>
+                    <li key={i} className="flex gap-3 items-start">
+                      <span className="text-xl" style={{ color: 'var(--wood-light)' }}>•</span>
+                      <span className="text-base leading-relaxed" style={{ color: 'var(--cream)' }}>{tip}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="bg-red-50 border border-red-200 rounded-lg p-6">
-                <h3 className="font-bold text-lg mb-4">Common Mistakes to Avoid</h3>
-                <ul className="space-y-3">
+              <div className="rounded-xl p-7" style={{
+                background: 'rgba(196, 90, 78, 0.12)',
+                border: '1px solid rgba(196, 90, 78, 0.3)'
+              }}>
+                <h3 className="font-bold text-xl mb-5" style={{ color: '#f87171' }}>⚠️ Common Mistakes to Avoid</h3>
+                <ul className="space-y-4">
                   {selectedLesson.commonMistakes.map((mistake: string, i: number) => (
-                    <li key={i} className="flex gap-2">
-                      <span className="text-red-600">✗</span>
-                      <span>{mistake}</span>
+                    <li key={i} className="flex gap-3 items-start">
+                      <span className="text-xl font-bold" style={{ color: '#f87171' }}>✗</span>
+                      <span className="text-base leading-relaxed" style={{ color: 'var(--cream)' }}>{mistake}</span>
                     </li>
                   ))}
                 </ul>
