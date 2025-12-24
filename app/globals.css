@@ -48,37 +48,48 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+
+  /* Espresso & Wood Theme */
+  --espresso-bg: #2d2520;
+  --espresso-lighter: #3a3330;
+  --espresso-card: #4a4340;
+  --wood-shaving: #8b7355;
+  --cream: #f5f1ed;
+  --warm-white: #faf8f5;
+  --wood-dark: #5d4a3a;
+  --wood-light: #a88968;
+
+  --background: var(--espresso-bg);
+  --foreground: var(--cream);
+  --card: var(--wood-shaving);
+  --card-foreground: var(--warm-white);
+  --popover: var(--espresso-card);
+  --popover-foreground: var(--cream);
+  --primary: var(--wood-shaving);
+  --primary-foreground: var(--warm-white);
+  --secondary: var(--espresso-lighter);
+  --secondary-foreground: var(--cream);
+  --muted: var(--espresso-lighter);
+  --muted-foreground: #a89584;
+  --accent: var(--wood-light);
+  --accent-foreground: var(--warm-white);
+  --destructive: #c45a4e;
+  --border: rgba(139, 115, 85, 0.2);
+  --input: var(--espresso-card);
+  --ring: var(--wood-shaving);
+  --chart-1: #b89068;
+  --chart-2: #8b7355;
+  --chart-3: #6d5a45;
+  --chart-4: #a88968;
+  --chart-5: #947a5f;
+  --sidebar: var(--espresso-lighter);
+  --sidebar-foreground: var(--cream);
+  --sidebar-primary: var(--wood-shaving);
+  --sidebar-primary-foreground: var(--warm-white);
+  --sidebar-accent: var(--espresso-card);
+  --sidebar-accent-foreground: var(--cream);
+  --sidebar-border: rgba(139, 115, 85, 0.2);
+  --sidebar-ring: var(--wood-shaving);
 }
 
 .dark {
@@ -121,5 +132,62 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .book-card {
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+    cursor: pointer;
+  }
+
+  .book-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.15) 0%,
+      transparent 5%,
+      transparent 95%,
+      rgba(0, 0, 0, 0.15) 100%
+    );
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .book-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow:
+      0 25px 50px -12px rgba(0, 0, 0, 0.6),
+      0 0 0 1px rgba(245, 241, 237, 0.1),
+      inset 0 1px 0 rgba(245, 241, 237, 0.08);
+  }
+
+  .book-card:active {
+    transform: translateY(-8px) scale(1.01);
+  }
+
+  .smooth-scroll {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .book-spine {
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.1) 0%,
+      transparent 20%,
+      transparent 80%,
+      rgba(0, 0, 0, 0.1) 100%
+    );
   }
 }

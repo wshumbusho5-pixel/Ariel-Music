@@ -26,116 +26,169 @@ export default function MusicMentor() {
   // Library View - organized like Apple Books
   if (view === 'library') {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen smooth-scroll" style={{ background: 'var(--espresso-bg)' }}>
         {/* Header */}
-        <div className="bg-white border-b sticky top-0 z-10">
-          <div className="max-w-7xl mx-auto px-6 py-4">
+        <div className="sticky top-0 z-10 backdrop-blur-xl" style={{
+          background: 'rgba(45, 37, 32, 0.8)',
+          borderBottom: '1px solid rgba(139, 115, 85, 0.2)'
+        }}>
+          <div className="max-w-7xl mx-auto px-6 py-5">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
-                <Music className="h-6 w-6 text-white" />
+              <div className="h-11 w-11 rounded-xl flex items-center justify-center relative overflow-hidden" style={{
+                background: 'linear-gradient(135deg, #8b7355 0%, #6d5a45 100%)',
+                boxShadow: '0 4px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1)'
+              }}>
+                <Music className="h-6 w-6" style={{ color: 'var(--warm-white)' }} />
               </div>
-              <h1 className="text-2xl font-bold">Music Mentor</h1>
+              <div>
+                <h1 className="text-2xl font-bold tracking-tight" style={{ color: 'var(--warm-white)' }}>Ariel Music</h1>
+                <p className="text-xs" style={{ color: 'var(--muted-foreground)' }}>Your Personal Music Learning Studio</p>
+              </div>
             </div>
           </div>
         </div>
 
         {/* Content */}
-        <div className="max-w-7xl mx-auto px-6 py-8">
+        <div className="max-w-7xl mx-auto px-6 py-10">
           {/* Guitar Lessons Section */}
-          <section className="mb-12">
-            <h2 className="text-2xl font-bold mb-4">Guitar Lessons</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <section className="mb-14">
+            <h2 className="text-2xl font-bold mb-6" style={{ color: 'var(--warm-white)' }}>Guitar Lessons</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {[...ACOUSTIC_GUITAR_LESSONS, ...ELECTRIC_GUITAR_LESSONS].map(lesson => (
-                <Card
+                <div
                   key={lesson.id}
-                  className="p-5 hover:shadow-lg transition-all cursor-pointer bg-white"
+                  className="book-card rounded-lg p-6 relative overflow-hidden"
+                  style={{
+                    background: 'var(--wood-shaving)',
+                    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08)',
+                    border: '1px solid rgba(245, 241, 237, 0.1)'
+                  }}
                   onClick={() => {
                     setSelectedLesson(lesson);
                     setView('lesson');
                     setSelectedTab('overview');
                   }}
                 >
-                  <div className="flex items-start justify-between mb-3">
-                    <Badge variant="outline">{lesson.difficulty}</Badge>
-                    <Badge variant="secondary" className="text-xs">
-                      {lesson.instrumentType.replace('_', ' ')}
-                    </Badge>
-                  </div>
-                  <h3 className="font-semibold text-lg mb-2 line-clamp-2">
-                    {lesson.title}
-                  </h3>
-                  <p className="text-sm text-gray-600 mb-4 line-clamp-2">
-                    {lesson.description}
-                  </p>
-                  <div className="flex items-center justify-between text-sm text-gray-500">
-                    <div className="flex items-center gap-1">
-                      <Clock className="h-4 w-4" />
-                      <span>{lesson.estimatedTime} min</span>
+                  <div className="book-spine"></div>
+                  <div className="relative z-10">
+                    <div className="flex items-start justify-between mb-3">
+                      <Badge
+                        variant="outline"
+                        className="border-white/20 text-white bg-black/20"
+                      >
+                        {lesson.difficulty}
+                      </Badge>
+                      <Badge
+                        className="text-xs bg-white/15 text-white border-0"
+                      >
+                        {lesson.instrumentType.replace('_', ' ')}
+                      </Badge>
                     </div>
-                    <ChevronRight className="h-4 w-4" />
+                    <h3 className="font-bold text-lg mb-2 line-clamp-2" style={{ color: 'var(--warm-white)' }}>
+                      {lesson.title}
+                    </h3>
+                    <p className="text-sm mb-4 line-clamp-2" style={{ color: 'rgba(250, 248, 245, 0.8)' }}>
+                      {lesson.description}
+                    </p>
+                    <div className="flex items-center justify-between text-sm" style={{ color: 'rgba(250, 248, 245, 0.7)' }}>
+                      <div className="flex items-center gap-1">
+                        <Clock className="h-4 w-4" />
+                        <span>{lesson.estimatedTime} min</span>
+                      </div>
+                      <ChevronRight className="h-4 w-4" />
+                    </div>
                   </div>
-                </Card>
+                </div>
               ))}
             </div>
           </section>
 
           {/* Piano Lessons Section */}
-          <section className="mb-12">
-            <h2 className="text-2xl font-bold mb-4">Piano Lessons</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <section className="mb-14">
+            <h2 className="text-2xl font-bold mb-6" style={{ color: 'var(--warm-white)' }}>Piano Lessons</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {PIANO_LESSONS.map(lesson => (
-                <Card
+                <div
                   key={lesson.id}
-                  className="p-5 hover:shadow-lg transition-all cursor-pointer bg-white"
+                  className="book-card rounded-lg p-6 relative overflow-hidden"
+                  style={{
+                    background: 'var(--wood-shaving)',
+                    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08)',
+                    border: '1px solid rgba(245, 241, 237, 0.1)'
+                  }}
                   onClick={() => {
                     setSelectedLesson(lesson);
                     setView('lesson');
                     setSelectedTab('overview');
                   }}
                 >
-                  <div className="flex items-start justify-between mb-3">
-                    <Badge variant="outline">{lesson.difficulty}</Badge>
-                    <Badge variant="secondary" className="text-xs">PIANO</Badge>
-                  </div>
-                  <h3 className="font-semibold text-lg mb-2 line-clamp-2">
-                    {lesson.title}
-                  </h3>
-                  <p className="text-sm text-gray-600 mb-4 line-clamp-2">
-                    {lesson.description}
-                  </p>
-                  <div className="flex items-center justify-between text-sm text-gray-500">
-                    <div className="flex items-center gap-1">
-                      <Clock className="h-4 w-4" />
-                      <span>{lesson.estimatedTime} min</span>
+                  <div className="book-spine"></div>
+                  <div className="relative z-10">
+                    <div className="flex items-start justify-between mb-3">
+                      <Badge
+                        variant="outline"
+                        className="border-white/20 text-white bg-black/20"
+                      >
+                        {lesson.difficulty}
+                      </Badge>
+                      <Badge className="text-xs bg-white/15 text-white border-0">PIANO</Badge>
                     </div>
-                    <ChevronRight className="h-4 w-4" />
+                    <h3 className="font-bold text-lg mb-2 line-clamp-2" style={{ color: 'var(--warm-white)' }}>
+                      {lesson.title}
+                    </h3>
+                    <p className="text-sm mb-4 line-clamp-2" style={{ color: 'rgba(250, 248, 245, 0.8)' }}>
+                      {lesson.description}
+                    </p>
+                    <div className="flex items-center justify-between text-sm" style={{ color: 'rgba(250, 248, 245, 0.7)' }}>
+                      <div className="flex items-center gap-1">
+                        <Clock className="h-4 w-4" />
+                        <span>{lesson.estimatedTime} min</span>
+                      </div>
+                      <ChevronRight className="h-4 w-4" />
+                    </div>
                   </div>
-                </Card>
+                </div>
               ))}
             </div>
           </section>
 
           {/* Popular Songs Section */}
           <section>
-            <h2 className="text-2xl font-bold mb-4">Popular Songs</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <h2 className="text-2xl font-bold mb-6" style={{ color: 'var(--warm-white)' }}>Popular Songs</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {ALL_SONGS.slice(0, 8).map(song => (
-                <Card
+                <div
                   key={song.id}
-                  className="p-5 hover:shadow-lg transition-all cursor-pointer bg-white"
+                  className="book-card rounded-lg p-5 relative overflow-hidden"
+                  style={{
+                    background: 'var(--wood-shaving)',
+                    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08)',
+                    border: '1px solid rgba(245, 241, 237, 0.1)'
+                  }}
                   onClick={() => {
                     setSelectedSong(song);
                     setView('song');
                   }}
                 >
-                  <div className="flex items-center gap-1 mb-2">
-                    <Star className="h-3 w-3 fill-yellow-400 text-yellow-400" />
-                    <span className="text-xs font-semibold">{song.popularity.toFixed(1)}</span>
+                  <div className="book-spine"></div>
+                  <div className="relative z-10">
+                    <div className="flex items-center gap-1 mb-3">
+                      <Star className="h-4 w-4 fill-yellow-300 text-yellow-300" />
+                      <span className="text-xs font-bold" style={{ color: 'var(--warm-white)' }}>
+                        {song.popularity.toFixed(1)}
+                      </span>
+                    </div>
+                    <h3 className="font-bold mb-1 line-clamp-1" style={{ color: 'var(--warm-white)' }}>
+                      {song.title}
+                    </h3>
+                    <p className="text-sm mb-3" style={{ color: 'rgba(250, 248, 245, 0.7)' }}>
+                      {song.artist}
+                    </p>
+                    <Badge className="text-xs bg-white/15 text-white border-0">
+                      {song.genre}
+                    </Badge>
                   </div>
-                  <h3 className="font-semibold mb-1 line-clamp-1">{song.title}</h3>
-                  <p className="text-sm text-gray-600 mb-2">{song.artist}</p>
-                  <Badge variant="outline" className="text-xs">{song.genre}</Badge>
-                </Card>
+                </div>
               ))}
             </div>
           </section>
@@ -147,37 +200,47 @@ export default function MusicMentor() {
   // Lesson Reader View - like reading a book
   if (view === 'lesson' && selectedLesson) {
     return (
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen smooth-scroll" style={{ background: 'var(--espresso-bg)' }}>
         {/* Header */}
-        <div className="border-b sticky top-0 bg-white z-10">
+        <div className="sticky top-0 z-10 backdrop-blur-xl" style={{
+          background: 'rgba(45, 37, 32, 0.95)',
+          borderBottom: '1px solid rgba(139, 115, 85, 0.2)'
+        }}>
           <div className="max-w-4xl mx-auto px-6 py-4">
             <Button
               variant="ghost"
               onClick={() => setView('library')}
-              className="mb-3"
+              className="mb-3 hover:bg-white/10"
+              style={{ color: 'var(--cream)' }}
             >
               ← Library
             </Button>
             <div className="flex items-center gap-3 mb-4">
-              <Badge>{selectedLesson.difficulty}</Badge>
-              <Badge variant="outline">{selectedLesson.instrumentType.replace('_', ' ')}</Badge>
+              <Badge className="bg-wood-shaving border-0 text-white">{selectedLesson.difficulty}</Badge>
+              <Badge className="bg-white/10 border-white/20 text-cream">{selectedLesson.instrumentType.replace('_', ' ')}</Badge>
             </div>
-            <h1 className="text-3xl font-bold mb-2">{selectedLesson.title}</h1>
-            <p className="text-gray-600">{selectedLesson.description}</p>
+            <h1 className="text-3xl font-bold mb-2" style={{ color: 'var(--warm-white)' }}>
+              {selectedLesson.title}
+            </h1>
+            <p style={{ color: 'var(--muted-foreground)' }}>{selectedLesson.description}</p>
           </div>
 
           {/* Tabs */}
           <div className="max-w-4xl mx-auto px-6">
-            <div className="flex gap-8 border-b">
+            <div className="flex gap-8" style={{ borderBottom: '1px solid rgba(139, 115, 85, 0.2)' }}>
               {['overview', 'theory', 'practice', 'visual'].map(tab => (
                 <button
                   key={tab}
                   onClick={() => setSelectedTab(tab)}
-                  className={`pb-3 px-1 font-medium capitalize transition-colors ${
+                  className={`pb-3 px-1 font-medium capitalize transition-all ${
                     selectedTab === tab
-                      ? 'border-b-2 border-blue-600 text-blue-600'
-                      : 'text-gray-600 hover:text-gray-900'
+                      ? 'border-b-2'
+                      : ''
                   }`}
+                  style={{
+                    borderColor: selectedTab === tab ? 'var(--wood-shaving)' : 'transparent',
+                    color: selectedTab === tab ? 'var(--wood-light)' : 'var(--muted-foreground)'
+                  }}
                 >
                   {tab}
                 </button>
@@ -191,24 +254,27 @@ export default function MusicMentor() {
           {selectedTab === 'overview' && (
             <div className="space-y-8">
               <div>
-                <h2 className="text-xl font-bold mb-4">What You'll Learn</h2>
+                <h2 className="text-xl font-bold mb-4" style={{ color: 'var(--warm-white)' }}>What You'll Learn</h2>
                 <ul className="space-y-3">
                   {selectedLesson.objectives.map((obj: string, i: number) => (
                     <li key={i} className="flex gap-3">
-                      <span className="flex-shrink-0 w-6 h-6 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center text-sm font-semibold">
+                      <span className="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-sm font-semibold" style={{
+                        background: 'var(--wood-shaving)',
+                        color: 'var(--warm-white)'
+                      }}>
                         {i + 1}
                       </span>
-                      <span>{obj}</span>
+                      <span style={{ color: 'var(--cream)' }}>{obj}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
               <div>
-                <h2 className="text-xl font-bold mb-4">Techniques Covered</h2>
+                <h2 className="text-xl font-bold mb-4" style={{ color: 'var(--warm-white)' }}>Techniques Covered</h2>
                 <div className="flex flex-wrap gap-2">
                   {selectedLesson.techniques.map((tech: string, i: number) => (
-                    <Badge key={i} variant="secondary">{tech}</Badge>
+                    <Badge key={i} className="bg-white/10 border-white/20 text-cream">{tech}</Badge>
                   ))}
                 </div>
               </div>
@@ -216,8 +282,8 @@ export default function MusicMentor() {
           )}
 
           {selectedTab === 'theory' && (
-            <div className="prose max-w-none">
-              <div className="whitespace-pre-line leading-relaxed">
+            <div className="prose-invert max-w-none">
+              <div className="whitespace-pre-line leading-relaxed text-lg" style={{ color: 'var(--cream)' }}>
                 {selectedLesson.theory}
               </div>
             </div>
@@ -433,15 +499,18 @@ export default function MusicMentor() {
   // Song View
   if (view === 'song' && selectedSong) {
     return (
-      <div className="min-h-screen bg-white">
-        <div className="border-b sticky top-0 bg-white z-10">
+      <div className="min-h-screen smooth-scroll" style={{ background: 'var(--espresso-bg)' }}>
+        <div className="sticky top-0 z-10 backdrop-blur-xl" style={{
+          background: 'rgba(45, 37, 32, 0.95)',
+          borderBottom: '1px solid rgba(139, 115, 85, 0.2)'
+        }}>
           <div className="max-w-4xl mx-auto px-6 py-4">
-            <Button variant="ghost" onClick={() => setView('library')} className="mb-3">
+            <Button variant="ghost" onClick={() => setView('library')} className="mb-3 hover:bg-white/10" style={{ color: 'var(--cream)' }}>
               ← Library
             </Button>
-            <h1 className="text-3xl font-bold mb-1">{selectedSong.title}</h1>
-            <p className="text-xl text-gray-600 mb-3">{selectedSong.artist}</p>
-            <div className="flex items-center gap-4 text-sm text-gray-600">
+            <h1 className="text-3xl font-bold mb-1" style={{ color: 'var(--warm-white)' }}>{selectedSong.title}</h1>
+            <p className="text-xl mb-3" style={{ color: 'var(--muted-foreground)' }}>{selectedSong.artist}</p>
+            <div className="flex items-center gap-4 text-sm" style={{ color: 'var(--muted-foreground)' }}>
               <span>{selectedSong.genre}</span>
               <span>•</span>
               <span>{selectedSong.bpm} BPM</span>
